@@ -1,0 +1,182 @@
+{
+  "name": "vscode-theme-manager",
+  "displayName": "VS Code Theme Manager",
+  "description": "Intelligent theme management for VS Code with automatic switching based on time, sunrise/sunset, and system preferences",
+  "version": "0.0.1",
+  "publisher": "your-publisher-name",
+  "engines": {
+    "vscode": "^1.102.0"
+  },
+  "categories": [
+    "Themes",
+    "Other"
+  ],
+  "keywords": [
+    "theme",
+    "auto-switch",
+    "dark-mode",
+    "light-mode",
+    "time-based",
+    "system-theme"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "themeManager.toggleTheme",
+        "title": "Toggle Theme",
+        "category": "Theme Manager"
+      },
+      {
+        "command": "themeManager.enableAutoSwitch",
+        "title": "Enable Auto Switch",
+        "category": "Theme Manager"
+      },
+      {
+        "command": "themeManager.disableAutoSwitch",
+        "title": "Disable Auto Switch",
+        "category": "Theme Manager"
+      },
+      {
+        "command": "themeManager.showTimeConfig",
+        "title": "Configure Switch Times",
+        "category": "Theme Manager"
+      },
+      {
+        "command": "themeManager.showThemeHistory",
+        "title": "Show Theme History",
+        "category": "Theme Manager"
+      }
+    ],
+    "configuration": {
+      "title": "Theme Manager",
+      "properties": {
+        "themeManager.autoSwitch.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable automatic theme switching"
+        },
+        "themeManager.lightTheme": {
+          "type": "string",
+          "default": "Default Light+",
+          "description": "Theme to use during light hours"
+        },
+        "themeManager.darkTheme": {
+          "type": "string",
+          "default": "Default Dark+",
+          "description": "Theme to use during dark hours"
+        },
+        "themeManager.switchTime.light": {
+          "type": "string",
+          "default": "07:00",
+          "description": "Time to switch to light theme (HH:MM format)"
+        },
+        "themeManager.switchTime.dark": {
+          "type": "string",
+          "default": "19:00",
+          "description": "Time to switch to dark theme (HH:MM format)"
+        },
+        "themeManager.autoSwitch.mode": {
+          "type": "string",
+          "enum": [
+            "time",
+            "sunrise-sunset"
+          ],
+          "default": "sunrise-sunset",
+          "description": "Auto-switch mode: time-based or sunrise/sunset"
+        },
+        "themeManager.location.city": {
+          "type": "string",
+          "enum": [
+            "北京",
+            "上海",
+            "广州",
+            "深圳",
+            "杭州",
+            "成都",
+            "西安",
+            "武汉",
+            "南京",
+            "天津",
+            "重庆",
+            "苏州",
+            "青岛",
+            "大连",
+            "厦门",
+            "纽约",
+            "洛杉矶",
+            "芝加哥",
+            "伦敦",
+            "巴黎",
+            "柏林",
+            "东京",
+            "首尔",
+            "新加坡",
+            "悉尼",
+            "多伦多",
+            "温哥华"
+          ],
+          "default": "北京",
+          "description": "选择城市用于日出日落计算"
+        },
+        "themeManager.ui.showStatusBar": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show theme manager in status bar"
+        },
+        "themeManager.ui.showNotifications": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show notifications when themes are switched"
+        },
+        "themeManager.ui.statusBarFormat": {
+          "type": "string",
+          "enum": [
+            "icon-only",
+            "theme-name",
+            "full"
+          ],
+          "default": "full",
+          "description": "Status bar display format"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "pnpm run package",
+    "compile": "webpack",
+    "watch": "webpack --watch",
+    "package": "webpack --mode production --devtool hidden-source-map",
+    "package-extension": "webpack --mode production --devtool hidden-source-map && vsce package --no-dependencies",
+    "compile-tests": "tsc -p . --outDir out",
+    "watch-tests": "tsc -p . -w --outDir out",
+    "pretest": "pnpm run compile-tests && pnpm run compile && pnpm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test",
+    "check": "pnpm run lint && pnpm run test",
+    "dev": "pnpm run watch"
+  },
+  "devDependencies": {
+    "@types/node": "20.x",
+    "@types/vscode": "^1.102.0",
+    "@typescript-eslint/eslint-plugin": "^8.31.1",
+    "@typescript-eslint/parser": "^8.31.1",
+    "@types/mocha": "^10.0.6",
+    "@types/sinon": "^17.0.3",
+    "@vscode/test-cli": "^0.0.4",
+    "@vscode/test-electron": "^2.3.8",
+    "@vscode/vsce": "^3.0.0",
+    "sinon": "^17.0.1",
+    "eslint": "^9.25.1",
+    "ts-loader": "^9.5.2",
+    "typescript": "^5.8.3",
+    "webpack": "^5.99.7",
+    "webpack-cli": "^6.0.1"
+  },
+  "dependencies": {
+    "solar-calc": "^1.1.0"
+  }
+}
